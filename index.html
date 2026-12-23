@@ -193,7 +193,7 @@ function buildRun(){let seed=7;const rnd=()=>(seed=(seed*48271)%2147483647)/2147
   for(let i=HAZ.length-1;i>=0;i--){const t=HAZ[i];if(t.edge&&!t.kind&&HAZ.some(o=>(o.kind==='hut'||o.kind==='sign')&&Math.abs(o.x-t.x)<110&&t.y>o.y-90&&t.y<o.y+170))HAZ.splice(i,1);}
   for(let i=HAZ.length-1;i>=0;i--){const t=HAZ[i];if(t.edge&&!t.kind&&Math.abs(t.x-1018)<54)HAZ.splice(i,1);} // the lift's clearing
   HAZ.sort((a,b)=>a.y-b.y);
-  return{name:'Goony Peak',pools:[],pipes:[],ramps,boxes:[],stairs:[],ledges:[],fixed:[],walls:[],rails,spot:[600,FINISH+240],lim:[238,962,100,WH-120],spawn:[600,500],goose:[[600,500]],vq:[],zm:.82,big:1.55};}
+  return{name:'Goony Peak',pools:[],pipes:[],ramps,boxes:[],stairs:[],ledges:[],fixed:[],walls:[],rails,spot:[600,FINISH+240],lim:[238,962,100,WH-120],spawn:[600,500],goose:[[600,500]],vq:[],zm:.82,big:1};}
 const MAPS=[buildRun()];
 function loadPark(M){PARK=M;OBJ=[];let n=0;const obj=(kind,name,x,y)=>{OBJ.push({id:++n,kind,name,x:f(x),y:f(y)});return n;};
   POOLS=M.pools.map(p=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return{p,b:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};});
